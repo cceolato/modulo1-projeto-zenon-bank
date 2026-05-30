@@ -2,9 +2,11 @@ package br.com.zenon;
 
 import br.com.zenon.fraud.Customer;
 import br.com.zenon.fraud.Transaction;
+import br.com.zenon.fraud.TransactionIngestor;
 import br.com.zenon.fraud.TransactionType;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class Main {
 
@@ -18,9 +20,14 @@ public class Main {
         Transaction t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"), orig1, dest1, false,false);
         Transaction t2 = new Transaction(743, TransactionType.CASH_OUT, new BigDecimal("850002.52"), orig2, dest2, true,false);
 
-        System.out.println(t1);
-        System.out.println(t2);
+        IO.println(t1);
+        IO.println(t2);
 
+         TransactionIngestor ti = new TransactionIngestor();
+         List<Transaction> transactionList = ti.read("data/PS_20174392719_1491204439457_log.csv");
+         IO.println(transactionList.size());
+
+         transactionList.stream().limit(10).forEach(IO::println);
     }
 
 
