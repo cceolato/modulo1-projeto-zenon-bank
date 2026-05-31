@@ -28,6 +28,11 @@ public class Main {
          IO.println(transactionList.size());
 
          transactionList.stream().limit(10).forEach(IO::println);
+
+         List<Transaction> transactionBadList = ti.read("data/paysim_with_bad_data.txt");
+         IO.println(transactionBadList.size());
+
+         transactionBadList.forEach(IO::println);
     }
 
 
