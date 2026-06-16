@@ -16,7 +16,7 @@ public class TransactionIngestor {
             List<String> lines = Files.readAllLines(path);
             return lines.stream()
                     .skip(1)
-                    .limit(50000)
+                    .limit(100_000)
                     .map(this::createTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
